@@ -35,8 +35,8 @@
 
 下面几处对照过公开资料；其余细节（各产地风味、发酵时长、养豆天数等）来自一般常识，页面里不确定的都写了“大约”“常见说法”。
 
-- 冲煮用水的硬度与碱度区间：[SCA Heritage Coffee Standards](https://www.sca.coffee/heritage-coffee-standards)
-- 一爆、二爆温度：[Coffee Research Institute](https://coffeeresearch.org/coffee/roasting.htm)
+- 冲煮用水的硬度与碱度区间（SCA：硬度 50–175 ppm、碱度 40–75 ppm；SCA 原页面已下线）：[Pact Coffee 的转述](https://www.pactcoffee.com/blog/best-water-for-coffee-brewing)
+- 一爆约 196°C、二爆约 224°C：[Wikipedia](https://en.wikipedia.org/wiki/Coffee_roasting)；[Coffee Research Institute](https://coffeeresearch.org/coffee/roasting.htm) 给的是约 205°C 和 225–230°C，各家读数不一
 - 苦味主要来自绿原酸内酯和苯基茚满，咖啡因约占 15%：[ScienceDaily, 2007](https://www.sciencedaily.com/releases/2007/08/070821143629.htm)
 - 磨豆前加水（0–30 μl/g）减少静电，深烘带电更多：[Harper et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11402325/)
 - 意式粉的双峰分布与细粉（<100 μm）：[Scientific Reports, 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10920694/)
