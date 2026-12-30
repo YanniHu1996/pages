@@ -1,0 +1,32 @@
+/* Pieces only the filter and immersion pages use. */
+.stage .lcd-s { font-size: 12.5px; filter: none; }
+#f-lab .controls .seg button { padding: 6px 9px; }
+.f-grind-note { margin: 0 0 16px; }
+
+/* contrast */
+.f-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 1em; }
+.f-pair div { border-left: 3px solid var(--water); padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.65; color: #e9dccb; }
+.f-pair div + div { border-left-color: #c98b5a; }
+.f-pair b { display: block; }
+
+/* water map */
+.f-water { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
+#f-water-map { height: 400px; cursor: crosshair; touch-action: none; }
+.f-water-bars .t { grid-template-columns: 52px 1fr 48px; }
+
+/* five-step level */
+.f-level { display: inline-flex; gap: 3px; vertical-align: middle; }
+.f-level i { width: 13px; height: 8px; border-radius: 2px; background: rgba(255, 230, 200, 0.12); }
+.f-level i.on { background: var(--accent); }
+
+#f-lab-badges { z-index: 2; top: auto; bottom: 16px; flex-direction: column; align-items: flex-start; gap: 6px; }
+#f-lab-results .share span { font-size: 11px; letter-spacing: -0.02em; }
+
+@media (max-width: 900px) {
+  .f-water { grid-template-columns: 1fr; }
+  #f-water-map { height: 320px; }
+  #f-table { min-width: 820px; }
+}
+@media (max-width: 520px) {
+  .f-pair { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,42 @@
+/* Pieces only the grinder pages use. Everything else comes from style.css and
+   site.css. */
+
+/* ---------- shares of over-, well and under-extracted grounds ---------- */
+.share { display: flex; height: 26px; border-radius: 8px; overflow: hidden; gap: 2px; margin: 8px 0; }
+.share i { display: flex; align-items: center; justify-content: center; min-width: 2px; font-style: normal; transition: flex 0.4s ease; }
+.share span { font: 600 12px var(--sans); color: #1a0f08; white-space: nowrap; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.legend-row i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.grid2.wide-left { grid-template-columns: 1.5fr 1fr; }
+.taste.methods .t { grid-template-columns: 52px 1fr 30px; }
+#g-lab-badges { z-index: 2; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+/* ---------- size guide ---------- */
+.size-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.size-card canvas { width: 100%; height: 190px; display: block; margin-bottom: 12px; }
+.size-card h4 { font-size: 18px; margin-bottom: 2px; }
+.size-card .size-range { font: 600 14px var(--mono); color: var(--accent2); margin-bottom: 10px; }
+.size-card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 10px; font-size: 14px; }
+.size-card dt { color: var(--muted); }
+.size-card dd { margin: 0; }
+.size-card p { margin: 0; }
+
+/* ---------- link to the other machine ---------- */
+.next-machine { display: flex; align-items: baseline; gap: 14px; margin-top: 34px; padding: 22px 26px; border-radius: var(--radius); border: 1px solid rgba(227, 154, 91, 0.4); background: rgba(227, 154, 91, 0.08); text-decoration: none; }
+.next-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.next-machine:hover { background: rgba(227, 154, 91, 0.16); }
+.next-machine span { font-size: 13px; color: var(--accent); }
+.next-machine b { font-size: 18px; }
+
+@media (max-width: 900px) {
+  .size-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid2.wide-left { grid-template-columns: 1fr; }
+  #g-table, #arch-table { min-width: 680px; }
+}
+@media (max-width: 760px) {
+  .next-pair { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 520px) {
+  .size-row { grid-template-columns: 1fr; }
+}

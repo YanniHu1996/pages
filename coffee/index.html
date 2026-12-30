@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从豆到杯：一杯咖啡的全貌</title>
+<meta name="description" content="交互式讲解一杯咖啡的完整旅程：咖啡豆的处理、烘焙、研磨、意式与手冲冲煮、品尝与诊断。每一站都有剖面动画和可调实验台，用同一杯咖啡串起来。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/grinder.css">
+<!-- css:home -->
+<link rel="stylesheet" href="css/home.css">
+<!-- /css:home -->
+<!-- css:bean -->
+<link rel="stylesheet" href="css/bean.css">
+<!-- /css:bean -->
+<!-- css:roast -->
+<link rel="stylesheet" href="css/roast.css">
+<!-- /css:roast -->
+<!-- css:filter -->
+<link rel="stylesheet" href="css/filter.css">
+<!-- /css:filter -->
+<!-- css:taste -->
+<link rel="stylesheet" href="css/taste.css">
+<!-- /css:taste -->
+</head>
+<body>
+
+<nav class="nav" aria-label="章节">
+  <div class="top">
+    <div class="brand"><i></i>从豆到杯</div>
+    <div class="chain">
+      <a href="#home" data-view-link="home">总览</a>
+      <a href="#bean" data-view-link="bean">豆子</a>
+      <a href="#roast" data-view-link="roast">烘焙</a>
+      <a href="#grinder" data-view-link="grinder">研磨</a>
+      <a href="#machine" data-view-link="machine">意式</a>
+      <a href="#filter" data-view-link="filter">手冲</a>
+      <a href="#taste" data-view-link="taste">品尝</a>
+    </div>
+    <button class="icon-btn" id="sound-btn" aria-pressed="false" title="合成的烘豆、研磨、泵、注水与蒸汽声">🔇 声音</button>
+  </div>
+  <div class="sub">
+    <div class="links" data-links="home">
+      <a href="#home">起点</a>
+      <a href="#h-lab">全链路实验台</a>
+      <a href="#h-flow">100 克生豆去哪了</a>
+      <a href="#h-laws">四条贯穿的规律</a>
+    </div>
+    <div class="links" data-links="bean" hidden>
+      <a href="#b-story">从果实到生豆</a>
+      <a href="#b-origin">海拔与产地</a>
+      <a href="#b-variety">品种与成分</a>
+      <a href="#b-lab">选豆台</a>
+    </div>
+    <div class="links" data-links="roast" hidden>
+      <a href="#r-story">工作原理</a>
+      <a href="#r-curve">曲线怎么读</a>
+      <a href="#r-lab">烘焙实验台</a>
+      <a href="#r-levels">烘焙度对照</a>
+      <a href="#r-fresh">养豆与保存</a>
+    </div>
+    <div class="links" data-links="grinder" hidden>
+      <a href="#g-story">工作原理</a>
+      <a href="#g-why">为什么要磨匀</a>
+      <a href="#g-types">四种类型</a>
+      <a href="#g-lab">研磨实验台</a>
+      <a href="#g-sizes">研磨度对照</a>
+      <a href="#g-cheat">速查</a>
+    </div>
+    <div class="links" data-links="machine" hidden>
+      <a href="#story">工作原理</a>
+      <a href="#why">为什么高温高压</a>
+      <a href="#archs">四种架构</a>
+      <a href="#lab">萃取实验台</a>
+      <a href="#milk">打奶实验台</a>
+      <a href="#cheat">速查</a>
+    </div>
+    <div class="links" data-links="filter" hidden>
+      <a href="#f-story">工作原理</a>
+      <a href="#f-why">过滤与浸泡</a>
+      <a href="#f-water">水</a>
+      <a href="#f-lab">冲煮实验台</a>
+      <a href="#f-methods">怎么选</a>
+    </div>
+    <div class="links" data-links="taste" hidden>
+      <a href="#t-senses">味与香</a>
+      <a href="#t-wheel">风味轮</a>
+      <a href="#t-compass">浓度与萃取</a>
+      <a href="#t-doctor">诊断台</a>
+      <a href="#t-cup">我的这一杯</a>
+    </div>
+  </div>
+</nav>
+
+<!-- view:home -->
+<main id="home" data-view="home" data-title="一杯咖啡的全貌">
+<!-- part:home -->
+<header class="h-hero">
+  <div class="wrap wide">
+    <div class="cols">
+      <div>
+        <div class="kicker">Seed to cup</div>
+        <h1>一杯咖啡<br>的全貌</h1>
+      </div>
+      <div>
+        <p class="lede">从树上的一颗果实到手里的一杯咖啡，要过五道关。每一关都在决定味道，也都只能在前一关的基础上发挥。这里把五关拆开讲，再用<b>同一杯咖啡</b>把它们串起来。</p>
+        <div class="acts">
+          <a class="btn" href="#bean">从豆子开始，走一遍</a>
+          <a class="btn ghost" href="#h-lab">直接动手调一杯</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div id="h-journey"></div>
+
+<section id="h-lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">The whole chain</div>
+      <h2>全链路实验台</h2>
+      <p>五关放在一张桌上。动任何一个，味道马上跟着变。这杯就是页面最下面那条栏里的“这一杯”：在任何一站改了它，这里都会同步。</p>
+    </div>
+    <div id="h-lab-presets"></div>
+    <div class="chain-lab">
+      <div class="stations" id="h-lab-controls"></div>
+      <div class="panel verdict">
+        <div class="head">
+          <div>
+            <div class="score" id="h-score"></div>
+            <p class="say" id="h-text"></p>
+            <div id="h-notes"></div>
+          </div>
+          <div class="fig"><canvas id="h-radar"></canvas></div>
+        </div>
+        <p class="ref-note">虚线是同样冲法的一杯普通中烘咖啡。“协调度”是模型给的参考，不代表你喜不喜欢。</p>
+        <div class="metrics" id="h-metrics"></div>
+        <h4>味道账本：这个味道是谁给的</h4>
+        <div id="h-ledger-tabs"></div>
+        <div id="h-ledger"></div>
+        <p class="note" id="h-ledger-read"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="h-flow" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Mass balance</div>
+      <h2>100 克生豆去哪了</h2>
+      <p>大约 600 克咖啡果才能得到 100 克生豆。烘焙赶走水分，冲煮又只带走两成，剩下的都是咖啡渣。所以每一关浪费一点，最后都差很多。</p>
+    </div>
+    <div class="panel">
+      <div class="fig"><canvas id="h-flow-chart" style="height:380px"></canvas></div>
+      <p class="note" id="h-flow-read"></p>
+    </div>
+  </div>
+</section>
+
+<section id="h-laws" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Four shared laws</div>
+      <h2>四条贯穿的规律</h2>
+      <p>烘焙、研磨、冲煮看起来是三门手艺，背后却是同样的几条道理。记住这四条，遇到没讲过的情况也能自己推。</p>
+    </div>
+    <div class="laws">
+      <div class="panel law">
+        <h3>先酸，后甜，再苦</h3>
+        <p>烘焙是这样，萃取也是这样。小分子的酸来得最早，糖和焦糖居中，大分子的苦最晚。所以两件事的手艺都是同一句话：<b>在甜出来、苦没上来的时候停下</b>。</p>
+        <div class="fig"><canvas id="h-law-order" style="height:230px"></canvas></div>
+        <div class="ctrl"><div class="row"><label for="h-order">停在哪里</label><output id="h-order-o"></output></div><input type="range" id="h-order" min="0.05" max="0.98" step="0.01" value="0.44"></div>
+        <div class="where"><a href="#r-curve">烘焙曲线</a><a href="#why">意式萃取</a><a href="#t-doctor">太酸太苦怎么办</a></div>
+      </div>
+      <div class="panel law">
+        <h3>越小，越快</h3>
+        <p>热和水都要从表面走到中心。颗粒大一倍，要走的路长一倍，花的时间却是原来的三倍多。<b>粗细和时间永远要一起调</b>。</p>
+        <div class="fig"><canvas id="h-law-size" style="height:230px"></canvas></div>
+        <div class="ctrl"><div class="row"><label for="h-size">颗粒大小</label><output id="h-size-o"></output></div><input type="range" id="h-size" min="1.6" max="3.82" step="0.01" value="2.86"></div>
+        <p class="note" id="h-size-read"></p>
+        <div class="where"><a href="#g-why">表面积</a><a href="#g-sizes">研磨度对照</a><a href="#f-why">过滤与浸泡</a></div>
+      </div>
+      <div class="panel law">
+        <h3>温度是油门</h3>
+        <p>发酵、烘焙、萃取、变陈，都是化学反应和扩散，温度一高全都加快，只是快多少不同。想快就加热，<b>想让它停就降温</b>：烘好要马上冷却，豆子可以冷冻。</p>
+        <div class="fig"><canvas id="h-law-heat" style="height:230px"></canvas></div>
+        <div class="ctrl"><div class="row"><label for="h-heat">比平时的温度</label><output id="h-heat-o"></output></div><input type="range" id="h-heat" min="-20" max="20" step="1" value="0"></div>
+        <p class="note" id="h-heat-read"></p>
+        <div class="where"><a href="#b-story">发酵</a><a href="#r-story">褐变</a><a href="#f-lab">水温</a><a href="#r-fresh">冷冻保存</a></div>
+      </div>
+      <div class="panel law">
+        <h3>匀，比准更要紧</h3>
+        <p>果子有生有熟、豆子外焦里生、粉有粗有细、粉饼有松有紧，都是同一种毛病：一半太过，一半不够。平均值再准，<b>喝到的也是两种毛病加在一起</b>。</p>
+        <div class="fig"><canvas id="h-law-even" style="height:230px"></canvas></div>
+        <div class="ctrl"><div class="row"><label for="h-even">参差程度</label><output id="h-even-o"></output></div><input type="range" id="h-even" min="0.14" max="0.8" step="0.01" value="0.3"></div>
+        <p class="note" id="h-even-read"></p>
+        <div class="where"><a href="#b-story">只采熟果</a><a href="#r-lab">外焦里生</a><a href="#g-why">磨匀</a><a href="#lab">通道</a></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:20px">这四张图画的是趋势。第三张里每升高 10°C 加快多少（1.5–2.3 倍）取的是常见的经验值，不同反应会有出入。</p>
+    <a class="next-machine" href="#bean"><span>第一站</span><b>豆子：味道的上限在这里定下 →</b></a>
+  </div>
+</section>
+<!-- /part:home -->
+</main>
+
+<!-- view:bean -->
+<main id="bean" data-view="bean" data-title="咖啡豆解剖" hidden>
+<!-- part:bean -->
+<div id="b-story" class="wrap story">
+  <div class="rail">
+    <div class="hero-text">
+      <div class="kicker">Coffee Cherry · Cutaway</div>
+      <h1>从一颗果实<br>到一粒生豆</h1>
+      <p class="lede">咖啡豆不是豆，是一种水果的<b>种子</b>。摘下来的果子要去掉好几层皮肉、晒干，才变成可以烘焙的生豆。</p>
+      <p class="lede">右边是一颗切开的咖啡果。往下滚动，看它一层层脱掉外衣；上方可以切换四种处理法，它们的顺序不一样，味道也不一样。</p>
+      <p class="hint">向下滚动开始</p>
+    </div>
+  </div>
+  <div class="viewer"></div>
+</div>
+
+<section id="b-origin" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Where it grows</div>
+      <h2>海拔与产地</h2>
+      <p>咖啡树怕冷也怕热，只在赤道两侧的一条带子里长得好。在这条带子里，<b>种多高</b>往往比种在哪个国家更能说明味道。</p>
+    </div>
+    <div class="grid2 wide-left">
+      <div class="panel">
+        <h4>同一座山，不同的高度</h4>
+        <div class="fig"><canvas id="b-mountain" style="height:360px"></canvas></div>
+        <div class="ctrl" style="margin-top:14px">
+          <div class="row"><label for="b-alt">海拔</label><output id="b-alt-o"></output></div>
+          <input type="range" id="b-alt" min="400" max="2300" step="50" value="1950">
+          <div class="scale"><span>低、热</span><span>高、凉</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>高一百米，凉半度多</h3>
+        <p>山越高越凉。气温低，果子熟得慢，糖和酸有更多时间积累；豆子长得也更密实，敲起来更硬。</p>
+        <div class="metrics" id="b-climate"></div>
+        <p class="note" id="b-climate-read"></p>
+        <p style="margin-top:1em">数字按赤道附近、同一个品种（卡杜拉，水洗）估算，只为看趋势。实际还要看降雨、土壤和朝向。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px">
+      <h4>咖啡带：大致在南北纬 25° 之间</h4>
+      <div class="legend-row" id="b-belt-legend"></div>
+      <div class="fig"><canvas id="b-belt" role="img" aria-label="咖啡产地示意地图"></canvas></div>
+      <div class="b-pick" id="b-origins" role="group" aria-label="产地"></div>
+      <div class="b-origin-card"><div id="b-origin-card"></div><button type="button" class="btn ghost" id="b-use-origin">用这支豆子</button></div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>纬度和海拔可以互换</h4><p>离赤道越远越凉，不必爬那么高。云南保山在北纬 25° 左右，已经到了边缘，一千多米就够凉了；哥伦比亚靠近赤道，要种到一千六七百米才有类似的温度。</p></div>
+      <div class="panel"><h4>产地名字说明了什么</h4><p>同一个国家里，品种、海拔、处理法可以完全不同。“埃塞俄比亚的豆子都有花香”只是大概率。看包装时，后面三项比国名更有用。</p></div>
+      <div class="panel"><h4>越高越好吗</h4><p>不一定。高海拔的豆子酸更亮、香气更足，但也更硬、更难烘透。喜欢低酸、坚果巧克力味的人，中低海拔的巴西豆可能更合口味。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="b-variety" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Variety and chemistry</div>
+      <h2>品种与成分</h2>
+      <p>市面上的咖啡基本来自两个<b>物种</b>：阿拉比卡和罗布斯塔。阿拉比卡下面又有许多品种，就像苹果有富士、嘎啦。</p>
+    </div>
+    <div class="varieties" id="b-varieties"></div>
+    <div class="panel" style="margin-top:28px">
+      <h4>一粒生豆里有什么</h4>
+      <div class="legend-row" id="b-composition-legend"></div>
+      <div class="fig"><canvas id="b-composition" style="height:210px"></canvas></div>
+      <p class="fig cap">典型的中间值，实际随品种和产地浮动。</p>
+    </div>
+    <div class="panel" style="margin-top:22px;overflow-x:auto">
+      <table class="cmp" id="b-components"></table>
+      <p class="note" style="margin-top:14px">生豆闻起来像干草，几乎没有咖啡味。香气是烘焙时才产生的，但<b>原料在这里就定下了</b>：糖少的豆子，怎么烘也甜不起来。</p>
+    </div>
+  </div>
+</section>
+
+<section id="b-lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Pick your beans</div>
+      <h2>选豆台</h2>
+      <p>挑一个产地，或者自己搭配品种、海拔和处理法。选好的豆子会立刻放进你的“这一杯”，按现在的烘焙、研磨和冲法算出味道。</p>
+    </div>
+    <div class="lab">
+      <div class="controls panel" id="b-lab-controls"></div>
+      <div class="center">
+        <div class="panel">
+          <canvas id="b-lab-beans" aria-hidden="true"></canvas>
+          <h3 id="b-lab-title"></h3>
+          <p id="b-lab-facts"></p>
+          <div class="b-cup">
+            <canvas id="b-lab-radar" role="img" aria-label="这一杯的味道"></canvas>
+            <div>
+              <h4>豆子自带的香气</h4>
+              <div id="b-lab-notes"></div>
+            </div>
+          </div>
+          <p class="note">实线是现在这支豆子做成的一杯，虚线是刚才那支。香气要经过烘焙和冲煮才喝得到，烘得太深就会被盖住。</p>
+        </div>
+      </div>
+      <div class="results panel" id="b-lab-results"></div>
+    </div>
+    <a class="next-machine" href="#roast"><span>下一站</span><b>烘焙：把草味的种子变成咖啡 →</b></a>
+  </div>
+</section>
+<!-- /part:bean -->
+</main>
+
+<!-- view:roast -->
+<main id="roast" data-view="roast" data-title="烘焙解剖" hidden>
+<!-- part:roast -->
+<div id="r-story" class="wrap story">
+  <div class="rail">
+    <div class="hero-text">
+      <div class="kicker">Coffee Roaster · Cutaway</div>
+      <h1>十分钟，<br>把一粒青豆变成咖啡豆</h1>
+      <p class="lede">生豆又硬又绿，闻起来像干草，泡不出咖啡味。你熟悉的<b>香气、棕色、苦和甜</b>，大半是烘出来的。</p>
+      <p class="lede">右边是一台剖开的烘豆机，旁边放大了一颗切开的豆子。往下滚动，跟着一锅豆子走完全程；随时点部件看原理，或在上方切换两种机器。</p>
+      <p class="hint">向下滚动开始</p>
+    </div>
+  </div>
+  <div class="viewer"></div>
+</div>
+
+<section id="r-curve" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Reading the curve</div>
+      <h2>曲线怎么读</h2>
+      <p>烘豆师不可能钻进滚筒里看，靠的是一条温度曲线。看懂它只需要认识<b>三条线</b>和<b>四个点</b>。拖动时间，看那一刻豆子里正在发生什么。</p>
+    </div>
+    <div class="grid2 wide-left">
+      <div class="panel">
+        <div class="legend-row">
+          <span><i style="background:#ff7a5c"></i>探头读数</span>
+          <span><i style="background:#f4c27e"></i>豆子真实温度（估算）</span>
+          <span><i style="background:#5fb3ff"></i>升温速率（右轴）</span>
+        </div>
+        <div class="fig"><canvas id="r-curve-chart" style="height:380px"></canvas></div>
+        <div class="ctrl" style="margin-top:12px">
+          <div class="row"><label for="r-moment">时间</label><output id="r-moment-o"></output></div>
+          <input type="range" id="r-moment" min="0" max="600" step="1">
+          <div class="scale"><span>入豆</span><span>下豆</span></div>
+        </div>
+      </div>
+      <div class="panel roast-moment">
+        <canvas id="r-moment-bean" aria-hidden="true"></canvas>
+        <div id="r-moment-text" aria-live="polite"></div>
+        <div id="r-moment-bars"></div>
+        <p class="fig cap">条形只表示相对多少，不是测量值。</p>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>为什么一开始往下掉</h4><p>探头预热时和滚筒一样烫。冷豆子一倒进来，它要花一分多钟才“冷静”到豆子的温度，于是画出一个 V 形。豆子自己从没降过温。</p></div>
+      <div class="panel"><h4>升温速率看什么</h4><p>它是温度曲线的陡缓：每分钟升几度。理想的样子是<b>平稳地往下走</b>。突然掉下去，豆子会烘闷；一爆后又翘起来，容易冲过头。</p></div>
+      <div class="panel"><h4>发展占比看什么</h4><p>一爆到下豆，占总时间的百分之几。常见在 15%–25%。它只是参考：同样 20%，快烘和慢烘的味道也不一样。</p></div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="panel">
+        <h4>烘得越深，味道怎么变</h4>
+        <div class="fig"><canvas id="r-chem" style="height:300px"></canvas></div>
+      </div>
+      <div>
+        <h3>酸往下，苦往上，甜在中间</h3>
+        <p>浅烘时，豆子里原有的<b>果酸</b>留得最多，所以明亮、像水果。继续加热，酸被分解掉，美拉德产物和焦糖化产物越来越多、越来越大，苦味跟着上升。</p>
+        <p>甜味有个最高点，大约在<b>中烘</b>：糖已经变成焦糖的香气，还没有烧过头。香气也差不多在中浅到中烘最丰富。</p>
+        <p class="note">记住这个顺序：<b>先酸，再甜，后苦</b>。冲咖啡时，味道溶出来的先后也是这个顺序。总览里会把两条线放在一起看。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="r-lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Roasting lab</div>
+      <h2>烘焙实验台</h2>
+      <p>安排火力和时间，曲线会立刻画出来；按“开始烘”看它走完全程（开声音能听到一爆）。烘出来的豆子会放进你的这一杯，接着去研磨。</p>
+    </div>
+    <div class="lab">
+      <div class="controls panel" id="r-lab-controls"></div>
+      <div class="center">
+        <div class="machine-box" id="r-lab-machine"><div class="overlay-badges" id="r-lab-badges"></div></div>
+        <div class="chart-box">
+          <div class="legend">
+            <span><i style="background:#ff7a5c"></i>探头读数</span>
+            <span><i style="background:#f4c27e"></i>豆子（估算）</span>
+            <span><i style="background:#5fb3ff"></i>升温速率</span>
+            <span><i style="background:rgba(255,228,196,0.4)"></i>虚线：上一锅</span>
+          </div>
+          <canvas id="r-lab-chart" style="height:300px"></canvas>
+        </div>
+      </div>
+      <div class="results panel" id="r-lab-results"><div class="empty">还没有烘。选一个预设或者自己安排火力，然后按“开始烘”。</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="r-levels" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Roast levels</div>
+      <h2>烘焙度对照</h2>
+      <p>同一颗豆子，从浅到深七档。越深，颜色越暗、个头越大、皱褶越平，最后冒油。点一档，看你的这一杯会变成什么味道。</p>
+    </div>
+    <div class="roast-levels" id="r-level-row"></div>
+    <div class="panel roast-level-read" id="r-level-read" aria-live="polite"></div>
+    <p class="note" style="margin-top:18px">“浅”“中”“深”没有统一标准，这家的中烘可能是那家的中深。下豆温度也随机器和探头位置变化，这里只作参考。</p>
+  </div>
+</section>
+
+<section id="r-fresh" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Rest & storage</div>
+      <h2>养豆与保存</h2>
+      <p>刚烘好的豆子不是最好喝的。它要先<b>排气</b>，再慢慢<b>走味</b>，中间那一段才是赏味期。</p>
+    </div>
+    <div class="grid2 wide-left">
+      <div class="panel">
+        <div class="legend-row">
+          <span><i style="background:#5fb3ff"></i>剩余二氧化碳</span>
+          <span><i style="background:#e7a7c8"></i>剩余香气</span>
+        </div>
+        <div class="fig"><canvas id="r-fresh-chart" style="height:320px"></canvas></div>
+        <div class="ctrl" style="margin-top:12px">
+          <div class="row"><label for="r-days">烘好多久了</label><output id="r-days-o"></output></div>
+          <input type="range" id="r-days" min="0" max="13.42" step="0.02">
+          <div class="scale"><span>刚烘好</span><span>半年</span></div>
+        </div>
+      </div>
+      <div class="panel roast-fresh">
+        <h4>怎么存</h4>
+        <div id="r-fresh-storage"></div>
+        <div id="r-fresh-read" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>为什么要养几天</h4><p>烘焙时豆子里存了大量二氧化碳。太新鲜就冲，气泡顶着水，水进不到粉里，味道忽浓忽淡。放几天，气跑掉一些就好了。</p></div>
+      <div class="panel"><h4>大概养多久</h4><p>常见的说法：手冲从烘好后 4–7 天开始喝，意式高压更怕气，多等到 7–14 天。浅烘排气慢，可以再久一点。只是经验，以你喝到的为准。</p></div>
+      <div class="panel"><h4>怕什么</h4><p>怕氧气、潮气、光和热。密封、避光、放阴凉处就够了。别放冷藏室：里面潮，还会串味。要长期存，就分小份冷冻。</p></div>
+    </div>
+    <a class="next-machine" href="#grinder"><span>下一站</span><b>研磨：把豆子碎成差不多一样大 →</b></a>
+  </div>
+</section>
+<!-- /part:roast -->
+</main>
+
+<!-- ==================== 磨豆机 ==================== -->
+<main id="grinder" data-view="grinder" data-title="磨豆机解剖" hidden>
+
+<div id="g-story" class="wrap story">
+  <div class="rail">
+    <div class="hero-text">
+      <div class="kicker">Coffee Grinder · Cutaway</div>
+      <h1>从一颗豆子<br>到一撮咖啡粉</h1>
+      <p class="lede">磨豆机只做一件事：把咖啡豆<b>碎成差不多一样大</b>的颗粒。难就难在“差不多一样大”。</p>
+      <p class="lede">右边是一台剖开的磨豆机。往下滚动，跟着一颗豆子走一遍；随时点任意部件看它的原理，或者在上方切换四种类型。</p>
+      <p class="hint">向下滚动开始</p>
+    </div>
+  </div>
+  <div class="viewer"></div>
+</div>
+
+<section id="g-why" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Why grind, why evenly</div>
+      <h2>为什么要磨，为什么要磨匀</h2>
+      <p>咖啡的味道锁在豆子里面。水只能从<b>表面</b>往里渗，整颗豆子泡半天也没什么味道。磨碎，是为了露出更多表面；磨匀，是为了让每一粒<b>同时</b>萃取到位。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h4>磨得越细，表面积越大</h4>
+        <div class="fig"><canvas id="g-surface" style="height:300px"></canvas></div>
+        <div class="ctrl">
+          <div class="row"><label for="g-size">粒径</label><output id="g-size-o"></output></div>
+          <input type="range" id="g-size" min="1.95" max="3.81" step="0.005" value="2.4771">
+          <div class="scale"><span>面粉</span><span>整豆</span></div>
+        </div>
+        <p class="note" id="g-surface-read"></p>
+      </div>
+      <div>
+        <h3>细一半，表面积大一倍</h3>
+        <p>把颗粒切小，体积没变，露在外面的面却多了。对球形颗粒来说：</p>
+        <p class="formula">每克表面积 = 6 ÷ (密度 × 粒径)</p>
+        <p>粒径减半，表面积翻倍，颗粒数变成八倍。同时，水从表面走到颗粒中心的<b>路也短了一半</b>。两件事加起来，细粉的萃取快得多。</p>
+        <p>所以<b>粗细要配合冲煮时间</b>：意式只有半分钟，要很细；法压泡四分钟，就得粗。</p>
+        <h3>磨完就开始走味</h3>
+        <p>表面积大，对空气也一样。香气分子和二氧化碳从新露出来的表面往外跑，粉磨好放十几分钟，闻起来就淡了不少。这就是“现磨”的意义。</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div>
+        <h3>一把粉里，什么大小都有</h3>
+        <p>没有磨豆机能磨出完全一样大的粉。把颗粒按大小排开，会得到一条<b>粒径分布</b>曲线，通常有两个峰：</p>
+        <ul>
+          <li><b>主峰</b>：位置由刀盘间隙决定，越窄说明越均匀。</li>
+          <li><b>细粉峰</b>：几十微米的粉尘，是豆子碎裂时掉的渣，躲不掉。</li>
+        </ul>
+        <h3>不匀，就会又酸又苦</h3>
+        <p>同一壶水、同样的时间，<b>细的</b>早就被榨干，开始出苦涩；<b>粗的</b>里面还没泡透，只出了酸。两种毛病混在一杯里，调水温、调时间都救不了，因为顾了这头就顾不了那头。</p>
+        <p>右图的颜色就是这个意思：红色萃过头，绿色刚好，蓝色没萃够。拖动间隙，再切到“桨叶”对比一下。</p>
+      </div>
+      <div class="panel">
+        <h4>粒径分布与萃取</h4>
+        <div id="g-psd-type" style="margin-bottom:12px"></div>
+        <div class="fig"><canvas id="g-psd" style="height:300px"></canvas></div>
+        <div id="g-psd-share"></div>
+        <div class="ctrl" style="margin-top:14px">
+          <div class="row"><label for="g-psd-gap">刀盘间隙</label><output id="g-psd-gap-o"></output></div>
+          <input type="range" id="g-psd-gap" min="120" max="1100" step="10" value="250">
+          <div class="scale"><span>细</span><span>粗</span></div>
+        </div>
+        <p class="note" id="g-psd-read"></p>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:28px">
+      <div class="panel"><h4>细粉不全是坏事</h4><p>意式需要一些细粉填满粉饼的空隙，才憋得住 9 bar 的压力，口感也更厚实。但在手冲里，细粉会堵住滤纸，水越流越慢。</p></div>
+      <div class="panel"><h4>为什么会发热</h4><p>把豆子撕开要做功，功最后都变成热。磨得越细，断开的面越多，做的功越多。加上刀和粉之间的摩擦，意式粉常常温温的。</p></div>
+      <div class="panel"><h4>为什么会带静电</h4><p>两种东西摩擦、断裂时会交换电荷。咖啡粉又干又不导电，电荷跑不掉，就粘得到处都是。一点点水分就能把电荷带走。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="g-types" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Four kinds of grinder</div>
+      <h2>四种磨豆机</h2>
+      <p>前三种都靠<b>刀盘间隙</b>来控制粗细，区别在刀的形状和谁来出力。第四种没有间隙，原理完全不同。选一种看它的特点，页面顶部的剖面也会跟着切换。</p>
+    </div>
+    <div id="g-type-switch" style="margin-bottom:18px"></div>
+    <div class="panel" style="overflow-x:auto"><table class="cmp" id="g-table"></table></div>
+    <div class="grid2 wide-left" style="margin-top:22px">
+      <div class="panel">
+        <h4>都磨到中位粒径 400 μm，谁更集中</h4>
+        <div class="legend-row" id="g-compare-legend"></div>
+        <div class="fig"><canvas id="g-compare" style="height:290px"></canvas></div>
+      </div>
+      <div class="panel">
+        <h4 id="g-type-name"></h4>
+        <p id="g-type-note"></p>
+        <div id="g-type-share"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g-lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Grinding lab</div>
+      <h2>研磨实验台</h2>
+      <p>调参数时，分布曲线和放大镜会立刻跟着变；按“研磨”看它磨完一份。结束后给出粒径、细粉、温升、残粉和诊断。磨好的粉会记进“这一杯”，可以接着去做意式或手冲。</p>
+    </div>
+    <div class="lab">
+      <div class="controls panel" id="g-lab-controls"></div>
+      <div class="center">
+        <div class="machine-box" id="g-lab-machine"><div class="overlay-badges" id="g-lab-badges"></div></div>
+        <div class="chart-box">
+          <div class="legend">
+            <span><i style="background:#ef6a5a"></i>过萃的细粒</span>
+            <span><i style="background:#5cc98b"></i>刚好</span>
+            <span><i style="background:#5fb3ff"></i>欠萃的粗粒</span>
+            <span><i style="background:rgba(255,228,196,0.5)"></i>虚线：上一份</span>
+          </div>
+          <canvas id="g-lab-chart" style="height:250px"></canvas>
+        </div>
+      </div>
+      <div class="results panel" id="g-lab-results"><div class="empty">还没有研磨。选一个预设或者自己调参数，然后按“研磨”。</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="g-sizes" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Grind size guide</div>
+      <h2>研磨度对照</h2>
+      <p>六种冲法的粉，<b>按同一个比例</b>放大（每个圆的直径是 3.6 mm）。大致的规律是：水和粉接触得越久，粉就要越粗。土耳其咖啡是例外，它不过滤，粉要细到喝下去没有颗粒感。</p>
+    </div>
+    <div class="size-row" id="g-size-row"></div>
+    <p class="note" style="margin-top:18px">粒径区间是常见经验值，不同资料会有出入。“间隙”按当前选中的磨豆机类型由模型推算；各家磨豆机的刻度互不相通，别人的“第 15 格”对你没有意义，以味道和流速为准。</p>
+  </div>
+</section>
+
+<section id="g-cheat" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Cheat sheet</div>
+      <h2>参数速查</h2>
+      <p>把一个参数调高、其他不变时，磨出来的粉怎样变化。基准是锥刀、间隙 250 μm、18 g 中烘豆。表格由实验台同一个模型实时算出。</p>
+    </div>
+    <div class="panel" style="overflow-x:auto"><table class="cmp matrix" id="g-matrix"></table></div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>怎么调意式</h4><p>固定粉量和出液量，只动研磨度。流得太快、偏酸，<b>调细一点</b>；滴得太慢、发苦，<b>调粗一点</b>。一次只拧一小格。</p></div>
+      <div class="panel"><h4>调完先磨掉几克</h4><p>磨腔里还留着上一个刻度的粉。调过粗细之后，先磨两三克倒掉，再正式磨。往细调时让机器转着拧，免得豆子卡住刀盘。</p></div>
+      <div class="panel"><h4>多久清洁一次</h4><p>咖啡油脂会糊在刀盘上变味。家用每月拆开刷一次；不要用水冲洗钢刀盘，会生锈。深烘豆油多，要清得更勤。</p></div>
+    </div>
+    <div class="next-pair"><a class="next-machine" href="#machine"><span>下一站</span><b>意式：用 9 bar 压力，半分钟出一杯 →</b></a><a class="next-machine" href="#filter"><span>或者</span><b>手冲：只靠水和时间 →</b></a></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== 咖啡机 ==================== -->
+<main id="machine" data-view="machine" data-title="意式咖啡机解剖" hidden>
+
+<!-- ============ hero + story ============ -->
+<div id="story" class="wrap story">
+  <div class="rail">
+    <div class="hero-text">
+      <div class="kicker">Espresso Machine · Cutaway</div>
+      <h1>从一滴水<br>到一杯 espresso</h1>
+      <p class="lede">一台意式咖啡机只做三件事：把水<b>加压</b>到约 9 bar，把水<b>加热</b>到 90 多度，让它在半分钟里<b>穿过</b>一块压实的咖啡粉饼。</p>
+      <p class="lede">右边是一台剖开的机器。往下滚动，跟着水走一遍；随时点任意部件看它的原理，或者在上方切换四种加热架构。</p>
+      <p class="hint">向下滚动开始</p>
+    </div>
+  </div>
+  <div class="viewer"></div>
+</div>
+
+<!-- ============ why ============ -->
+<section id="why" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Why heat & pressure</div>
+      <h2>为什么要高温、高压</h2>
+      <p>萃取就是<b>用水把咖啡粉里的可溶物溶出来</b>。咖啡豆约有 28–30% 的物质能溶于水，好喝的 espresso 只取其中 18–22%。要在 30 秒内做到这件事，需要两个条件：水要够热，粉要够细；而粉一细，水就推不动，于是需要高压。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h4>泵曲线 × 粉饼阻力线 = 实际压力</h4>
+        <div class="fig"><canvas id="pump-chart" style="height:320px"></canvas></div>
+        <div class="ctrl">
+          <div class="row"><label for="pc-grind">研磨粒径</label><output id="pc-grind-o"></output></div>
+          <input type="range" id="pc-grind" min="180" max="480" step="5" value="280">
+          <div class="scale"><span>细</span><span>粗</span></div>
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="pc-opv">过压阀设定</label><output id="pc-opv-o"></output></div>
+          <input type="range" id="pc-opv" min="4" max="13" step="0.5" value="9">
+        </div>
+        <p class="note" id="pc-read"></p>
+      </div>
+      <div>
+        <h3>压力是被“憋”出来的</h3>
+        <p>泵有自己的性能曲线：出口压力越高，能推出的流量越小，振动泵在约 15 bar 时流量归零。粉饼则像一个“阻力”：根据<b>达西定律</b>，</p>
+        <p class="formula">流量 Q = 渗透率 k × 面积 A × 压差 ΔP ÷ (粘度 μ × 粉饼厚度 L)</p>
+        <p>研磨越细，颗粒间的缝隙越小，渗透率 k 大约随粒径的平方下降，阻力线变得越来越陡。泵曲线和阻力线的<b>交点</b>就是机器的工作点；如果交点高于过压阀设定，压力就被封顶在设定值，多出的水回流水箱。</p>
+        <p>拖动左边的研磨粒径：磨粗，阻力线变平，交点掉到 9 bar 以下，压力表根本冲不上去（“喷射”）；磨细，交点被过压阀封顶，但流量很小（“窒息”）。</p>
+        <h3>为什么偏偏是 9 bar</h3>
+        <p>压力更高，流量并不会成比例增加：粉饼被压得更紧，渗透率反而下降；局部受力不均还容易冲出<b>通道</b>。压力太低，又推不动细粉。9 bar 左右是业界长期实践下来的平衡点，意大利 espresso 标准写的是 9 ± 2 bar。</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="panel">
+        <h4>萃取的先后顺序（示意）</h4>
+        <div class="fig"><canvas id="order-chart" style="height:290px"></canvas></div>
+        <div class="ctrl">
+          <div class="row"><label for="oc-temp">水温</label><output id="oc-temp-o"></output></div>
+          <input type="range" id="oc-temp" min="80" max="100" step="1" value="93">
+        </div>
+        <p class="fig cap">竖线是一杯经典 espresso 停止的位置。水温越高，所有曲线都往左移：同样时间里溶出得更多。</p>
+      </div>
+      <div>
+        <h3>温度：让溶解更快、更多</h3>
+        <p>温度升高，分子运动加快：可溶物的<b>溶解度</b>变大，从颗粒内部向外的<b>扩散</b>也更快。经验上水温每升高 10°C，萃取速率增加五六成。</p>
+        <p>不同物质溶出的速度不同：</p>
+        <ul>
+          <li><b>酸和盐</b>：小分子，最先出来，带来明亮的果酸和咸感。</li>
+          <li><b>糖类与焦糖化产物</b>：随后，带来甜感和醇厚度。</li>
+          <li><b>大分子苦味物质</b>：最慢，萃取过度时才大量出现，带来苦和涩。</li>
+        </ul>
+        <p>所以<b>萃取不足</b>（停得太早、水太凉、磨太粗）喝起来又酸又咸、单薄；<b>萃取过度</b>（时间太长、水太烫、磨太细）则苦涩干口。好喝的那一杯，是在甜味出来、苦味还没占上风的地方停下。</p>
+        <p class="note">水温也不能太高：超过 96°C 左右，苦味和焦味会被放大；深烘豆本身易溶，常用 88–91°C，浅烘豆结构致密，常用 94–97°C。</p>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:28px">
+      <div class="panel">
+        <h4>🔥 高温 → 溶得快</h4>
+        <p>90–96°C 的水让可溶物在 30 秒内溶出约 20%。用 25°C 的水，同样的萃取率要冷萃 12 小时以上。</p>
+      </div>
+      <div class="panel">
+        <h4>⚙️ 高压 → 细粉成为可能</h4>
+        <p>细粉表面积大、扩散路径短，萃取快；但阻力也大。没有 9 bar，水在半分钟里根本穿不过这么细的粉饼。</p>
+      </div>
+      <div class="panel">
+        <h4>🫧 高压 → 油脂（crema）</h4>
+        <p>高压下，烘焙产生的 CO₂ 大量溶进水里（亨利定律）。咖啡液离开粉饼回到常压，CO₂ 析出成无数微泡，被蛋白质和类黑素包裹，再乳化咖啡油脂，形成金棕色的 crema。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ architectures ============ -->
+<section id="archs" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Heating architectures</div>
+      <h2>四种加热架构</h2>
+      <p>泵、阀门、冲煮头几乎都一样，真正区分一台意式机的是<b>怎么把水加热</b>。选一种看它的特点，页面顶部的机器剖面也会跟着切换。</p>
+    </div>
+    <div id="arch-switch-2" style="margin-bottom:18px"></div>
+    <div class="panel" style="overflow-x:auto"><table class="cmp" id="arch-table"></table></div>
+    <div class="grid2" style="margin-top:22px;grid-template-columns:1.5fr 1fr">
+      <div class="panel">
+        <h4>一次萃取中的冲煮水温（设定 93°C）</h4>
+        <div class="fig"><canvas id="arch-temp" style="height:280px"></canvas></div>
+      </div>
+      <div class="panel">
+        <h4 id="arch-name"></h4>
+        <p id="arch-note"></p>
+        <p class="note">在萃取实验台里选择不同架构，同一个配方会因为水温曲线不同而得到不同的萃取率。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ extraction lab ============ -->
+<section id="lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Extraction lab</div>
+      <h2>萃取实验台</h2>
+      <p>调参数，按“萃取”。机器会按物理模型实时冲出这杯咖啡：压力、流速、重量、水温曲线一起画出来，粉饼放大图里能看到水锋推进和通道。结束后给出浓度、萃取率、味道和诊断，并记进“这一杯”。</p>
+    </div>
+    <div class="lab">
+      <div class="controls panel" id="lab-controls"></div>
+      <div class="center">
+        <div class="machine-box" id="lab-machine"><div class="overlay-badges" id="lab-badges"></div></div>
+        <div class="sub">
+          <div class="chart-box puck-box">
+            <div class="legend"><span>粉饼剖面（放大）</span></div>
+            <canvas id="puck-canvas"></canvas>
+            <div class="cap" id="puck-cap">深色是被水浸湿的部分；颗粒变浅表示可溶物被带走。</div>
+          </div>
+          <div class="chart-box">
+            <div class="legend">
+              <span><i style="background:var(--c-pressure)"></i>压力 bar</span>
+              <span><i style="background:var(--c-flow)"></i>流速 g/s ×4</span>
+              <span><i style="background:var(--c-weight)"></i>重量 g</span>
+              <span><i style="background:var(--c-temp)"></i>水温 °C</span>
+            </div>
+            <canvas id="shot-chart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="results panel" id="lab-results"><div class="empty">还没有萃取。选一个预设或者自己调参数，然后按“萃取”。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ milk lab ============ -->
+<section id="milk" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Steaming lab</div>
+      <h2>打奶实验台</h2>
+      <p>打奶分两段：先把喷嘴贴近液面<b>进气</b>，把空气卷进牛奶；再埋深一点<b>打绵</b>，让涡流把大泡切成看不见的微泡，同时继续加热到目标温度。最后会把这杯奶倒进实验台刚做好的 espresso 里。</p>
+    </div>
+    <div class="milk-lab">
+      <div class="controls panel" id="milk-controls"></div>
+      <div class="center">
+        <div class="pitcher-box"><canvas id="pitcher-canvas"></canvas></div>
+        <div class="chart-box" style="margin-top:14px">
+          <div class="legend">
+            <span><i style="background:var(--c-temp)"></i>奶温 °C</span>
+            <span><i style="background:#f2ead8"></i>体积 ml</span>
+            <span><i style="background:var(--accent)"></i>进气阶段</span>
+          </div>
+          <canvas id="milk-chart" style="height:170px"></canvas>
+        </div>
+      </div>
+      <div class="results panel" id="milk-results"><div class="empty">调好参数后按“打奶”。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ cheat sheet ============ -->
+<section id="cheat" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Cheat sheet</div>
+      <h2>参数速查</h2>
+      <p>把一个参数调高、其他不变（都在秤上到 36 g 时停止）时，这杯咖啡会怎样变化。表格由实验台同一个模型实时算出。实际冲煮中参数互相牵连，一次只动一个。</p>
+    </div>
+    <div class="panel" style="overflow-x:auto">
+      <table class="cmp matrix" id="matrix"></table>
+      <p class="note" style="margin-top:14px">基准是一杯平衡的 espresso（18 g → 36 g，EY 约 20%）。甜感在理想区间里最高，所以从这里往任何方向调，甜感都会下降；萃取不足时调回来，甜感才会上升。</p>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>调参顺序</h4><p>先定粉量和目标出液量（粉液比），再用<b>研磨度</b>把时间调到 25–32 秒；味道偏酸就提高水温或磨细，偏苦就降温或磨粗。</p></div>
+      <div class="panel"><h4>看压力表</h4><p>萃取中段稳定在 8–10 bar 说明粉饼阻力合适。压力上不去：磨太粗、粉太少或出现通道；压力很高但几乎不出液：磨太细。</p></div>
+      <div class="panel"><h4>看液流</h4><p>理想的液流像细老鼠尾巴：深色、有虎斑、连续不断。一开始就颜色很浅或喷溅，通常是通道效应。</p></div>
+    </div>
+      <a class="next-machine" href="#taste"><span>下一站</span><b>品尝：这杯好不好，该动哪里 →</b></a>
+    <p class="note" style="margin-top:14px">不想用机器？看看<a href="#filter">手冲与浸泡</a>：同样的道理，把压力换成时间。</p>
+  </div>
+</section>
+
+</main>
+
+<!-- view:filter -->
+<main id="filter" data-view="filter" data-title="手冲与浸泡解剖" hidden>
+<!-- part:filter -->
+<div id="f-story" class="wrap story">
+  <div class="rail">
+    <div class="hero-text">
+      <div class="kicker">Pour-over &amp; Immersion · Cutaway</div>
+      <h1>不用压力<br>只靠水和时间</h1>
+      <p class="lede">意式机用 9 bar 的压力抢时间。不要压力也行：让水<b>流过</b>咖啡粉，或者干脆让粉<b>泡在</b>水里，慢一点就好。</p>
+      <p class="lede">右边是一只剖开的滤杯。往下滚动，看一杯手冲怎么完成；也可以在上方切换成法压壶、爱乐压和冷萃。</p>
+      <p class="hint">向下滚动开始</p>
+    </div>
+  </div>
+  <div class="viewer"></div>
+</div>
+
+<section id="f-why" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Percolation vs immersion</div>
+      <h2>过滤与浸泡</h2>
+      <p>不加压的冲法看着五花八门，其实只有两种：<b>过滤</b>，水不停地换新的；<b>浸泡</b>，水一直是那些水。它们的差别，全在粉周围的水有多浓。</p>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h4>同样的粉和水，两种冲法</h4>
+        <div class="legend-row"><span><i style="background:#5fb3ff"></i>过滤（手冲）</span><span><i style="background:#c98b5a"></i>浸泡（四分钟）</span></div>
+        <div class="fig"><canvas id="f-contrast" style="height:400px"></canvas></div>
+        <div class="ctrl">
+          <div class="row"><label for="f-why-temp">水温</label><output id="f-why-temp-o"></output></div>
+          <input type="range" id="f-why-temp" min="78" max="99" step="1" value="92">
+        </div>
+        <div class="ctrl">
+          <div class="row"><label for="f-why-grind">研磨（中位粒径）</label><output id="f-why-grind-o"></output></div>
+          <input type="range" id="f-why-grind" min="400" max="1300" step="20" value="720">
+          <div class="scale"><span>细</span><span>粗</span></div>
+        </div>
+        <p class="note" id="f-contrast-read"></p>
+      </div>
+      <div>
+        <h3>味道往淡的地方跑</h3>
+        <p>粉里面浓，外面的水淡，味道就从里往外走。两边差得越多，走得越快；差不多浓了，就几乎不动了。这叫<b>扩散</b>。</p>
+        <div class="f-pair">
+          <div><b>过滤</b>闷蒸时水少，粉周围一下子很浓；之后每倒一次新水，又被冲淡。差距一直在，萃取就停不下来。</div>
+          <div><b>浸泡</b>水不走，越泡越浓，差距越来越小。前面快，后面慢，自己会刹车。</div>
+        </div>
+        <h3>所以脾气不同</h3>
+        <ul>
+          <li><b>手冲</b>：效率高，味道清楚，但每一步都算数，倒快倒慢都尝得出来。</li>
+          <li><b>法压、冷萃</b>：不挑手法，多泡一会儿也不太会翻车，但没那么清透。</li>
+          <li><b>爱乐压</b>：先泡后推，两种都占一点。</li>
+        </ul>
+        <h3>那意式呢</h3>
+        <p>意式也是过滤，只是粉磨得非常细，水自己流不动，得靠泵推。<b>压力换来的是时间</b>：手冲三分钟的活，它半分钟做完，而且浓得多。为什么一定要高压，见 <a href="#why">意式：为什么高温高压</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="f-water" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Water</div>
+      <h2>水：一杯里最多的那样东西</h2>
+      <p>一杯手冲里约 98% 以上是水。水里看不见的矿物质，会决定味道拉不拉得出来，酸亮不亮。看两个数就够了：<b>硬度</b>和<b>碱度</b>。</p>
+    </div>
+    <div class="f-water">
+      <div class="panel">
+        <h4>点一下或拖动，换一种水</h4>
+        <div class="fig"><canvas id="f-water-map" role="img" aria-label="硬度和碱度的地图，可拖动"></canvas></div>
+      </div>
+      <div class="panel">
+        <div id="f-water-controls"></div>
+        <div id="f-water-read"></div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>硬度：搬运工</h4><p>水里的钙和镁会帮着把味道从粉里带出来。一点都没有，咖啡单薄；太多也没有更好。</p></div>
+      <div class="panel"><h4>碱度：灭酸的</h4><p>碳酸氢根遇到酸就把它中和掉。留一点，酸会柔和；太多，再好的浅烘也喝不出果酸。</p></div>
+      <div class="panel"><h4>水垢：机器最怕的</h4><p>又硬又碱的水一加热就结垢，堵住锅炉和细管。意式机用这种水，要装软化滤芯，并按说明定期除垢。纯净水也不合适：味道拉不出来，有些机器还靠水导电来测水位。</p></div>
+    </div>
+    <p class="note" style="margin-top:18px">两个数都按碳酸钙折算，单位 ppm，也就是毫克每升。推荐范围取自常见的冲煮建议，不同机构的数字略有出入。瓶装水的成分表上能找到钙、镁和碳酸氢根。</p>
+  </div>
+</section>
+
+<section id="f-lab" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Brewing lab</div>
+      <h2>冲煮实验台</h2>
+      <p>豆子、烘焙、研磨和水都从前面带过来，这里决定怎么冲。按“开始冲”，动画会加速播放，几分钟和十几个小时都压缩到十来秒。冲完的这一杯会存下来，送去品尝。</p>
+    </div>
+    <div class="lab">
+      <div class="controls panel" id="f-lab-controls"></div>
+      <div class="center">
+        <div class="machine-box" id="f-lab-machine"><div class="overlay-badges" id="f-lab-badges"></div></div>
+        <div class="chart-box">
+          <div class="legend" id="f-lab-legend"></div>
+          <canvas id="f-lab-chart" style="height:250px"></canvas>
+        </div>
+      </div>
+      <div class="results panel" id="f-lab-results"><div class="empty">还没有冲。选一个预设或者自己调参数，然后按“开始冲”。</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="f-methods" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Which one</div>
+      <h2>怎么选</h2>
+      <p>没有哪种更高级，只看你想喝什么、愿意花多少工夫。下面用同一支中烘豆、同一台锥刀磨豆机来比，数字由模型算出。</p>
+    </div>
+    <div class="panel" style="overflow-x:auto"><table class="cmp" id="f-table"></table></div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="panel"><h4>先买磨豆机</h4><p>滤杯、法压壶都不贵。同样的钱，花在磨豆机上，比花在冲煮器具上更能尝出来。</p></div>
+      <div class="panel"><h4>先买一台小秤</h4><p>“一勺粉、一杯水”每次都不一样。称粉、称水、看时间，好喝的那一杯才能再来一次。</p></div>
+      <div class="panel"><h4>一次只改一样</h4><p>酸了就磨细一点，苦了就磨粗一点，别的都不动。改两样以上，就不知道是谁的功劳了。</p></div>
+    </div>
+    <a class="next-machine" href="#taste"><span>下一站</span><b>品尝：说出它的味道，再决定改哪里 →</b></a>
+  </div>
+</section>
+<!-- /part:filter -->
+</main>
+
+<!-- view:taste -->
+<main id="taste" data-view="taste" data-title="品尝与诊断" hidden>
+<!-- part:taste -->
+<header class="t-hero">
+  <div class="wrap">
+    <div class="kicker">Tasting</div>
+    <h1>喝出门道，再喝得更好</h1>
+    <p class="lede">前面四站做的所有事，最后都落在这一口。这一站讲三件事：味道从哪儿来，怎么把它说清楚，以及<b>不好喝的时候该动哪里</b>。</p>
+  </div>
+</header>
+
+<section id="t-senses" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Taste and smell</div>
+      <h2>味道，大半是闻出来的</h2>
+      <p>舌头只认得酸、甜、苦、咸、鲜。茉莉、蓝莓、焦糖这些，都是<b>香气</b>。咽下去的时候，香气从喉咙后面升到鼻腔，大脑把它和舌头的信号拼在一起，当成“味道”。</p>
+    </div>
+    <div class="grid2" style="align-items:center">
+      <div class="head-box">
+        <div id="t-head"></div>
+        <button type="button" class="btn ghost" id="t-pinch" aria-pressed="false">捏住鼻子试试</button>
+      </div>
+      <div>
+        <div id="t-sense-notes"></div>
+        <p class="note" id="t-sense-read"></p>
+        <ul class="facts">
+          <li><b>酸</b><span>会让人流口水。成熟水果那种酸带着甜；尖酸、没有甜，多半是没萃够。</span></li>
+          <li><b>甜</b><span>熟豆里的糖其实很少，“甜”更多来自焦糖、果香带来的联想，以及苦味退下去之后的对比。</span></li>
+          <li><b>苦</b><span>咖啡因只占一成半左右，大头是烘焙中绿原酸变成的苦味物质，所以低因咖啡照样苦。烘得越深，苦得越重、留得越久。</span></li>
+          <li><b>涩</b><span>不是味道，是触感：多酚让唾液变得不滑，像嚼了茶叶。</span></li>
+          <li><b>醇厚</b><span>也是触感，像脱脂奶和全脂奶的区别。油脂和细小颗粒越多越厚，滤纸会把它们拦下。</span></li>
+        </ul>
+        <p class="note">放凉一点再喝，酸和甜会更清楚。太烫的时候，舌头其实尝不出多少。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="t-wheel" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Flavour wheel</div>
+      <h2>风味轮：给味道找个词</h2>
+      <p>说不出是什么味道很正常，大家都缺词。先认大类，再往外找具体的。往外凸出的，是<b>你手上这一杯</b>里有的，凸得越多越明显。点任意一格，看它从哪一关来。</p>
+    </div>
+    <div id="t-wheel-filter" style="margin-bottom:20px"></div>
+    <div class="wheel-grid">
+      <div id="t-wheel-host"></div>
+      <div class="card note-card" id="t-note" aria-live="polite"></div>
+    </div>
+    <p class="note" style="margin-top:20px">这是为本页简化的轮子，只有 19 个词。专业杯测用的风味轮有近百个词，但找词的方法一样：从里往外。</p>
+  </div>
+</section>
+
+<section id="t-compass" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Strength and extraction</div>
+      <h2>浓度和萃取率，是两件事</h2>
+      <p><b>浓度</b>是水里有多少咖啡，决定浓还是淡。<b>萃取率</b>是从咖啡粉里带走了多少，决定偏酸还是偏苦。觉得苦就往杯里兑水，只会变淡，苦还在。先分清毛病在横轴还是竖轴，再动手。</p>
+    </div>
+    <div class="compass-grid">
+      <div class="panel">
+        <div class="fig"><canvas id="t-map" style="height:430px"></canvas></div>
+        <p class="note" id="t-map-read"></p>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">绿框是行业沿用几十年的参考区间（萃取率 18–22%）。近年的品尝研究发现，大家的喜好比它分散得多，所以别当成及格线。</p>
+      </div>
+      <div>
+        <h4>每个旋钮往哪边推</h4>
+        <p class="muted" style="font-size:14px">指着看方向，点一下就真的改。</p>
+        <div class="knobs" id="t-knobs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="t-doctor" class="band">
+  <div class="wrap wide">
+    <div class="intro">
+      <div class="kicker">Diagnosis</div>
+      <h2>诊断台：不好喝，先动哪里</h2>
+      <p>选一个症状。模型会拿这一杯当场试十几种改法，按效果排好。一次只改一处，尝过再改下一处，不然不知道是谁起的作用。</p>
+    </div>
+    <div id="t-patient"></div>
+    <div class="doctor-grid">
+      <div class="symptoms" id="t-symptoms"></div>
+      <div class="panel" id="t-advice"></div>
+      <div class="panel" id="t-patient-state"></div>
+    </div>
+  </div>
+</section>
+
+<section id="t-cup" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker">Your cup</div>
+      <h2>我的这一杯</h2>
+      <p>一路走来的每个决定都在这里。它记在你的浏览器里，下次打开还在。</p>
+    </div>
+    <div class="panel card-grid">
+      <div><ol class="passport" id="t-card"></ol></div>
+      <div>
+        <div class="score" id="t-card-score"></div>
+        <p class="say" id="t-card-text"></p>
+        <div id="t-card-notes"></div>
+        <canvas id="t-radar"></canvas>
+        <p class="muted" style="font-size:12.5px;margin:0">虚线：同样冲法的一杯普通中烘咖啡。</p>
+        <div class="card-acts">
+          <button type="button" class="btn" id="t-copy">复制配方</button>
+          <button type="button" class="btn ghost" id="t-reset">从头来过</button>
+        </div>
+      </div>
+    </div>
+    <a class="next-machine" href="#home"><span>再来一杯</span><b>回到总览，换一支豆子试试 →</b></a>
+  </div>
+</section>
+<!-- /part:taste -->
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>说明：两边的实验台都是简化模型，参数经过校准，使趋势正确、数值落在常见区间，但不是实验室级预测。研磨：双峰对数正态粒径分布 + 邦德破碎功 + 单颗粒萃取估算；萃取：泵曲线 + 达西渗流 + 一阶溶出动力学 + 通道风险；打奶：蒸汽冷凝放热和经验规则。声音由 WebAudio 实时合成。</p>
+    <p>所有图形与动画均为原生 SVG + Canvas 绘制，离线可用。动画里的刀盘间隙放大了，转速放慢了。</p>
+  </div>
+</footer>
+
+<aside class="dock" id="dock" aria-label="我的这一杯"></aside>
+
+<script src="js/model/architectures.js"></script>
+<script src="js/model/extraction.js"></script>
+<script src="js/model/flavor.js"></script>
+<script src="js/model/milk.js"></script>
+<script src="js/model/grinders.js"></script>
+<script src="js/model/grind.js"></script>
+<script src="js/model/grind-advice.js"></script>
+<script src="js/model/bean.js"></script>
+<script src="js/model/roast.js"></script>
+<script src="js/model/water.js"></script>
+<script src="js/model/filter.js"></script>
+<script src="js/model/sensory.js"></script>
+<script src="js/model/chain.js"></script>
+<script src="js/model/doctor.js"></script>
+<script src="js/util.js"></script>
+<script src="js/cup.js"></script>
+<script src="js/ui/content.js"></script>
+<script src="js/ui/grinder-content.js"></script>
+<script src="js/render/stage.js"></script>
+<script src="js/render/layouts.js"></script>
+<script src="js/render/machine-art.js"></script>
+<script src="js/render/machine.js"></script>
+<script src="js/render/director.js"></script>
+<script src="js/render/charts.js"></script>
+<script src="js/render/taste-charts.js"></script>
+<script src="js/render/puck.js"></script>
+<script src="js/render/pitcher.js"></script>
+<script src="js/render/grains.js"></script>
+<script src="js/render/grinder-layouts.js"></script>
+<script src="js/render/grinder-art.js"></script>
+<script src="js/render/grinder-top.js"></script>
+<script src="js/render/grinder.js"></script>
+<script src="js/render/grinder-director.js"></script>
+<script src="js/render/grinder-charts.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui/controls.js"></script>
+<script src="js/ui/dock.js"></script>
+<script src="js/ui/scrolly.js"></script>
+<script src="js/ui/story.js"></script>
+<script src="js/ui/why.js"></script>
+<script src="js/ui/archs.js"></script>
+<script src="js/ui/lab.js"></script>
+<script src="js/ui/milklab.js"></script>
+<script src="js/ui/grinder-story.js"></script>
+<script src="js/ui/grinder-why.js"></script>
+<script src="js/ui/grinder-types.js"></script>
+<script src="js/ui/grinder-lab.js"></script>
+<!-- js:home -->
+<script src="js/render/journey.js"></script>
+<script src="js/render/home-charts.js"></script>
+<script src="js/ui/home.js"></script>
+<!-- /js:home -->
+<!-- js:bean -->
+<script src="js/ui/bean-content.js"></script>
+<script src="js/render/cherry-art.js"></script>
+<script src="js/render/cherry-scenes.js"></script>
+<script src="js/render/cherry.js"></script>
+<script src="js/render/bean-director.js"></script>
+<script src="js/render/bean-charts.js"></script>
+<script src="js/ui/bean.js"></script>
+<!-- /js:bean -->
+<!-- js:roast -->
+<script src="js/ui/roast-content.js"></script>
+<script src="js/render/roaster-layouts.js"></script>
+<script src="js/render/roast-bean.js"></script>
+<script src="js/render/roaster-art.js"></script>
+<script src="js/render/roast-charts.js"></script>
+<script src="js/render/roaster.js"></script>
+<script src="js/render/roast-director.js"></script>
+<script src="js/ui/roast-lab.js"></script>
+<script src="js/ui/roast.js"></script>
+<!-- /js:roast -->
+<!-- js:filter -->
+<script src="js/ui/filter-content.js"></script>
+<script src="js/ui/filter-advice.js"></script>
+<script src="js/render/brewer-layouts.js"></script>
+<script src="js/render/brewer-art.js"></script>
+<script src="js/render/brewer-views.js"></script>
+<script src="js/render/brewer.js"></script>
+<script src="js/render/brew-director.js"></script>
+<script src="js/render/brew-charts.js"></script>
+<script src="js/ui/filter-lab.js"></script>
+<script src="js/ui/filter.js"></script>
+<!-- /js:filter -->
+<!-- js:taste -->
+<script src="js/render/head.js"></script>
+<script src="js/render/wheel.js"></script>
+<script src="js/render/compass.js"></script>
+<script src="js/ui/taste.js"></script>
+<!-- /js:taste -->
+<script src="js/main.js"></script>
+</body>
+</html>
