@@ -105,12 +105,13 @@
     { d: 1050, name: '法压粉', note: '四五分钟' }, { d: 6500, name: '整颗豆', note: '几小时' },
   ];
 
-  /** Rough time for water to work through a grain: grows with size squared. */
+  /** Rough time for water to work through a grain. Pure diffusion grows with size
+   *  squared; brews in practice come out a little below that. */
   function sizeChart(canvas, d) {
     const { ctx, W, H } = surface(canvas);
     const box = { x: 16, y: 22, w: W - 34, h: H - 58 };
     const lg = Math.log10;
-    const seconds = (v) => 28 * Math.pow(v / 285, 1.75);
+    const seconds = (v) => 28 * Math.pow(v / 285, 1.85);
     const { X, Y } = frame(ctx, box, [lg(25), lg(9000)], [-0.6, 4.4], {
       xTicks: [30, 100, 300, 1000, 3000].map(lg), xFmt: (v) => `${Math.round(10 ** v)}`, xLabel: '颗粒大小 μm（对数）',
     });

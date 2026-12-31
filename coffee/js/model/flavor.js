@@ -91,7 +91,7 @@
       out.push({
         level: 'bad',
         title: `流速过慢（${r.avgFlow} g/s），快要“窒息”`,
-        text: '粉饼阻力太大，9 bar 也推不动。磨粗或减粉。',
+        text: `粉饼阻力太大，${params.pressure} bar 也推不动。磨粗或减粉。`,
       });
     }
 

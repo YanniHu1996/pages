@@ -65,6 +65,7 @@
       this.arch = opts.arch || U.state.arch;
       this.phase = {};
       this.particles = { bubbles: [], steam: [], drops: [], ripples: [], drain: [], tank: [] };
+      this.steamRoom = 0; // 0 … 1: how far a single boiler has emptied for steam
       this.needle = { brew: 0, brewV: 0, steam: 1.2, steamV: 0 };
       this.rotor = 0;
       this.rand = U.rng(7);
@@ -241,6 +242,7 @@
 
     drawBoilers(ctx, dt) {
       const s = this.state;
+      this.steamRoom += ((s.steam > 0 ? 1 : 0) - this.steamRoom) * (1 - Math.exp(-dt * 1.5));
       this.L.boilers.forEach((b, i) => {
         const shape = this.boilerClip[i];
         const temp = b.temp === 'brew' ? s.brewTemp : (b.steam ? s.steamTemp : b.temp);
@@ -249,7 +251,7 @@
         ctx.beginPath();
         ctx.roundRect(shape.x + 3, shape.y + 3, shape.w - 6, shape.h - 6, Math.max(2, shape.r - 3));
         ctx.clip();
-        const level = b.level;
+        const level = b.steamLevel ? lerp(b.level, b.steamLevel, this.steamRoom) : b.level;
         const surf = shape.y + shape.h * (1 - level);
         // steam space
         if (b.steam && level < 1) {

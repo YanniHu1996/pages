@@ -27,7 +27,7 @@
       limits: { dose: [10, 25], ratio: [6, 18], temp: [70, 100], steep: [20, 300] },
     },
     coldbrew: {
-      id: 'coldbrew', name: '冷萃', kind: 'immersion', d50: 900, stir: 0.34, usual: { under: 4, ideal: 88, over: 9 }, body: 0.62, clarity: 0.75, target: 1.6,
+      id: 'coldbrew', name: '冷萃', kind: 'immersion', d50: 900, stir: 0.12, usual: { under: 10, ideal: 84, over: 6 }, body: 0.62, clarity: 0.75, target: 1.6,
       defaults: { dose: 50, ratio: 11, temp: 18, steep: 14 * 3600 },
       limits: { dose: [20, 100], ratio: [6, 16], temp: [2, 25], steep: [600, 24 * 3600] },
     },
@@ -44,6 +44,7 @@
   const EDGE = 0.7; // % extraction over which a share fades in
   const SAMPLES = 240;
   const ROOM = 22; // °C
+  const WARM = 40; // °C, above this the brewer takes some heat and the brew cools
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const round = (v, digits) => Math.round(v * 10 ** digits) / 10 ** digits;
@@ -130,7 +131,8 @@
     const every = percolate ? 1 : p.steep / SAMPLES;
     const ds = sauter(psd);
     const s = { pool: percolate ? 0 : p.dose * p.ratio, wet: 0, solids: 0, out: 0, outSolids: 0, poured: percolate ? 0 : p.dose * p.ratio };
-    s.temp = percolate ? ROOM : p.temp - (p.temp > 40 ? 3 : 0);
+    s.temp = percolate ? ROOM : p.temp - (p.temp > WARM ? 3 : 0);
+    const around = p.temp > WARM ? ROOM : p.temp; // a cold brew is kept where it is that cold
     const samples = [];
     let next = 0;
     let t = 0;
@@ -152,7 +154,7 @@
           ? FLOW_REF * Math.pow(ds / 330, 1.5) * Math.pow(Math.max(0, s.pool), 0.95) / depth : 0;
         flow = Math.min(flow, s.pool / dt);
       }
-      s.temp += (ROOM - s.temp) * (dt / (percolate ? 520 : 1500));
+      s.temp += (around - s.temp) * (dt / (percolate ? 520 : 1500));
       const liquid = Math.max(1, s.pool + s.wet);
       const conc = s.solids / liquid;
       const soaked = percolate ? clamp(s.wet / (RETAIN * p.dose), 0, 1) : 1;

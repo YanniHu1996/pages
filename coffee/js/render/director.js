@@ -159,6 +159,7 @@
           const k = clamp((tt - 1) / 11, 0, 1);
           st.pitcher = 1;
           st.steam = on ? 1 : 0;
+          if (this.arch === 'single') st.brewTemp = 125; // its only boiler is now in steam mode
           st.steamPressure = Math.max(0, (STEAM_P[this.arch] ?? 1.2) - (on ? 0.15 : 0));
           st.heat = { ...st.heat, steam: on ? 1 : 0.3, brew: this.arch === 'single' || this.arch === 'thermoblock' ? (on ? 1 : 0.3) : st.heat.brew };
           st.milk = { level: 0.45 + 0.12 * Math.min(1, k * 2.5), temp: lerp(5, 62, k), foam: clamp(k * 2.2, 0, 0.7), coarse: 0.1, swirl: on ? 1 : 0 };

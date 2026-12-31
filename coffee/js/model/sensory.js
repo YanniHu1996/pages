@@ -115,12 +115,15 @@
     return Math.round(clamp(s, 5, 99));
   }
 
+  const UNEVEN = 14; // % fewer grounds on target than usual before both faults show
+
   /** One sentence for the cup. */
   function describe(t, notes, brew) {
     const strength = brew.tds / brew.target;
     const weight = strength < 0.78 ? '偏淡' : strength > 1.28 ? '偏浓' : t.body > 6 ? '厚实' : t.body < 3.2 ? '轻盈' : '适中';
     const lead = [
       [t.astringent > 3.6, '带涩口'],
+      [brew.usual.ideal - brew.shares.ideal > UNEVEN && brew.shares.under > brew.usual.under && brew.shares.over > brew.usual.over, '又酸又苦，两种毛病混在一起'],
       [t.acid > 6.4 && t.acid > t.sweet + 2.2, '酸得明显'],
       [t.bitter > 6, '苦味主导'],
       [t.acid > 4.4 && t.sweet > 4.6, '酸甜明亮'],

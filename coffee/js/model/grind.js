@@ -55,7 +55,7 @@
     { id: 'turkish', name: '土耳其', range: [70, 180], fines: 1, like: '面粉' },
     { id: 'espresso', name: '意式', range: [230, 350], fines: 0.4, like: '比细盐还细一点' },
     { id: 'moka', name: '摩卡壶', range: [350, 500], fines: 0.4, like: '细盐' },
-    { id: 'aeropress', name: '爱乐压', range: [450, 680], fines: 0.3, like: '食盐' },
+    { id: 'aeropress', name: '爱乐压', range: [450, 680], fines: 0.3, like: '白砂糖' },
     { id: 'pourover', name: '手冲', range: [600, 900], fines: 0.15, like: '粗砂糖' },
     { id: 'frenchpress', name: '法压', range: [900, 1300], fines: 0.1, like: '粗海盐' },
   ]);

@@ -22,7 +22,7 @@
       text: (o) => `浓度 ${o.brew.tds.toFixed(2)}%，水多了或者没萃够。少倒点水最直接。` },
     { id: 'strong', level: 'warn', title: '偏浓', when: (o) => strength(o) > 1.25,
       text: (o) => `浓度 ${o.brew.tds.toFixed(2)}%。喝之前兑一点热水就行，不算失败。` },
-    { id: 'hard', level: 'warn', title: '水太硬', when: (o) => o.water.dull > 0.3,
+    { id: 'hard', level: 'warn', title: '水的碱度太高', when: (o) => o.water.dull > 0.3,
       text: () => '水里的碱度把酸中和掉了，喝起来发闷。换一种水，比改别的都管用。' },
     { id: 'pure', level: 'warn', title: '水太纯', when: (o) => o.water.thin > 0.5,
       text: () => '几乎没有矿物质，味道带不出来，口感也薄。' },

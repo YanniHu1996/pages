@@ -23,11 +23,22 @@
       ? { grind: { seconds: clamp(r.grind.seconds / f, 4, 45) } }
       : { grind: { gap: Math.round(clamp(r.grind.gap * f, lo, hi)) } };
   };
-  const brewBy = (r, key, delta) => {
-    const { method } = r.brew;
-    return { brew: { [method]: { [key]: r.brew[method][key] + delta } } };
+  /** What the brewer allows for a setting. A shot below 1:1 is not a real option. */
+  const limitsOf = ({ brew }, key) => {
+    if (brew.method !== 'espresso') return CM.filter.METHODS[brew.method].limits[key];
+    const [lo, hi] = CM.extraction.LIMITS[key];
+    return key === 'stopYield' ? [brew.espresso.dose, hi] : [lo, hi];
   };
-  const waterPerDose = (r, steps) => (r.brew.method === 'espresso' ? brewBy(r, 'stopYield', 4 * steps) : brewBy(r, 'ratio', steps));
+  /** Patch that sets one brew setting within its limits; null when nothing changes. */
+  const brewTo = (r, key, value) => {
+    const { method } = r.brew;
+    const next = clamp(value, ...limitsOf(r, key));
+    return next === r.brew[method][key] ? null : { brew: { [method]: { [key]: next } } };
+  };
+  const brewBy = (r, key, delta) => brewTo(r, key, r.brew[r.brew.method][key] + delta);
+  /** A shot stopped by the clock has no target weight: start from what it gave. */
+  const shotYield = (r) => r.brew.espresso.stopYield || Math.round(CM.chain.run(r).brew.beverage);
+  const waterPerDose = (r, steps) => (r.brew.method === 'espresso' ? brewTo(r, 'stopYield', shotYield(r) + 4 * steps) : brewBy(r, 'ratio', steps));
 
   /* Each move: a small change someone could really make next time. */
   const MOVES = Object.freeze([
@@ -52,7 +63,7 @@
   function scaleSteep(r, f) {
     const { method } = r.brew;
     const { steep } = r.brew[method];
-    return steep ? { brew: { [method]: { steep: Math.round(steep * f) } } } : null;
+    return steep ? brewTo(r, 'steep', Math.round(steep * f)) : null;
   }
 
   const MIN_GAIN = 0.08;

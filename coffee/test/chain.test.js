@@ -65,12 +65,24 @@ describe('immersion', () => {
     const cold = (steep) => F.simulateBrew({ method: 'coldbrew', psd: psdFor(900), steep }).result.ey;
     assert.ok(cold(600) < 10 && cold(12 * 3600) > 16);
   });
+
+  test('cold brew stays at the temperature it is kept at, so a fridge is slower than the kitchen', () => {
+    const run = (temp) => F.simulateBrew({ method: 'coldbrew', psd: psdFor(900), temp, steep: 14 * 3600 });
+    for (const temp of [4, 18]) assert.ok(run(temp).samples.every((s) => Math.abs(s.temp - temp) < 0.5), `${temp} °C`);
+    assert.ok(run(18).result.ey - run(4).result.ey > 1.5);
+  });
 });
 
 describe('water', () => {
   test('alkalinity mutes acidity, minerals help extraction', () => {
     assert.ok(CM.water.effect({ hardness: 80, alkalinity: 150 }).acid < CM.water.effect({ hardness: 80, alkalinity: 40 }).acid);
     assert.ok(CM.water.effect({ hardness: 0, alkalinity: 0 }).extraction < 1);
+  });
+
+  test('the recommended window holds the default water', () => {
+    const { TARGET, DEFAULTS } = CM.water;
+    for (const [key, [lo, hi]] of Object.entries(TARGET)) assert.ok(DEFAULTS[key] >= lo && DEFAULTS[key] <= hi, key);
+    assert.deepEqual(TARGET.alkalinity, [40, 75]);
   });
 });
 
@@ -156,4 +168,38 @@ describe('diagnosis', () => {
       for (const s of D.SYMPTOMS) assert.ok(Array.isArray(D.advise(C.withMethod(C.DEFAULTS, method), s.id)));
     }
   });
+
+  /** Take the same advice again and again, as someone clicking one knob would. */
+  const repeat = (recipe, id, times = 12) => {
+    const move = D.MOVES.find((m) => m.id === id);
+    return Array.from({ length: times }).reduce((r) => {
+      const patch = move.make(r);
+      return patch ? C.merge(r, patch) : r;
+    }, recipe);
+  };
+
+  test('no knob ever leaves the range of the brewer', () => {
+    for (const method of C.METHOD_IDS) {
+      const limits = method === 'espresso' ? CM.extraction.LIMITS : F.METHODS[method].limits;
+      for (const id of ['hotter', 'cooler', 'more', 'less', 'longer', 'shorter']) {
+        const b = repeat(C.withMethod(C.DEFAULTS, method), id).brew[method];
+        const outside = Object.entries(limits).filter(([k, [lo, hi]]) => b[k] !== undefined && (b[k] < lo || b[k] > hi));
+        assert.deepEqual(outside, [], `${method} ${id}`);
+      }
+      if (method === 'espresso') assert.ok(repeat(C.withMethod(C.DEFAULTS, method), 'less').brew.espresso.stopYield > 0);
+    }
+  });
+
+  test('a shot stopped by the clock gets more water, not a 6 g shot', () => {
+    const timed = C.merge(C.withMethod(C.DEFAULTS, 'espresso'), { brew: { espresso: { stopYield: 0, time: 28 } } });
+    const before = C.run(timed).brew.beverage;
+    assert.ok(C.run(repeat(timed, 'more', 1)).brew.beverage > before + 2);
+    assert.ok(C.run(repeat(timed, 'less', 1)).brew.beverage < before - 2);
+  });
+});
+
+test('an uneven grind is described as both sour and bitter', () => {
+  const blade = C.PRESETS.find((p) => p.id === 'blade');
+  assert.match(C.run(blade.recipe).cup.text, /又酸又苦/);
+  for (const p of C.PRESETS.filter((x) => !x.bad)) assert.doesNotMatch(C.run(p.recipe).cup.text, /又酸又苦/, p.id);
 });

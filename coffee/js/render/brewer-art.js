@@ -147,8 +147,7 @@
 
   function coldbrew(L, u) {
     const { cx, jar: j, fridge: f } = L;
-    const back = [
-      shadow(u, cx, 604, 200), panels(L, u),
+    const fridge = svg('g', {}, [
       rect(f.x, f.y, f.w, f.h, { rx: 18, fill: `url(#${u}-fridge)`, stroke: '#6f8492', 'stroke-width': 2 }),
       rect(f.x + 14, f.y + 14, f.w - 28, f.h - 28, { rx: 10, fill: '#16212a' }),
       rect(f.x + 14, f.y + 14, f.w - 28, f.h - 28, { rx: 10, fill: '#9fd4ff', 'fill-opacity': 0.1 }),
@@ -156,6 +155,10 @@
       rect(cx - 44, f.y + 18, 88, 8, { rx: 4, fill: '#eaf6ff' }),
       rect(f.x + 14, j.y1 + 6, f.w - 28, 6, { fill: '#cfe3f0', 'fill-opacity': 0.5 }),
       rect(f.x + f.w - 4, f.y + 190, 9, 150, { rx: 4, fill: '#7b8f9c' }),
+    ]);
+    const table = rect(f.x - 10, j.y1 + 6, f.w + 20, 12, { rx: 5, fill: '#5a3b24', stroke: '#8a6040' });
+    const back = [
+      shadow(u, cx, 604, 200), panels(L, u), fridge, table,
       rect(cx - j.half, j.y0, j.half * 2, j.y1 - j.y0 + 4, { rx: 16, fill: '#cfe8ff', 'fill-opacity': 0.06, stroke: '#cfe8ff', 'stroke-opacity': 0.55, 'stroke-width': 3 }),
     ];
     const lid = svg('g', {}, [
@@ -166,7 +169,7 @@
       lid,
       rect(cx - j.half, j.y0, j.half * 2, j.y1 - j.y0 + 4, { rx: 16, fill: `url(#${u}-glass)`, 'fill-opacity': 0.7, 'pointer-events': 'none' }),
     ];
-    return { back, front, handles: { lid } };
+    return { back, front, handles: { lid, fridge, table } };
   }
 
   const MAKERS = { pourover, frenchpress, aeropress, coldbrew };

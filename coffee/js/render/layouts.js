@@ -97,7 +97,7 @@
     single: {
       boilers: [
         {
-          id: 'boiler', x: 520, y: 186, w: 140, h: 166, orient: 'v', level: 0.8,
+          id: 'boiler', x: 520, y: 186, w: 140, h: 166, orient: 'v', level: 1, steamLevel: 0.8, // full for brewing, makes room only for steam
           temp: 'brew', steam: true, label: '锅炉',
           coils: [[[548, 348], [548, 236], [632, 236], [632, 348]]], heater: 'brew',
         },
@@ -127,7 +127,7 @@
       boilers: [
         {
           id: 'steamBoiler', x: 290, y: 186, w: 372, h: 170, orient: 'h', level: 0.6,
-          temp: 122, steam: true, label: '蒸汽锅炉（大）',
+          temp: 123, steam: true, label: '蒸汽锅炉（大）',
           coils: [[[298, 344], [640, 344], [640, 330], [298, 330]]], heater: 'steam',
         },
       ],
@@ -140,7 +140,7 @@
         { id: 'hxOut', pts: [[606, 282], [612, 282], [612, 168], [740, 168], [740, 188]], drive: 'siphonMain', temp: 95 },
         { id: 'fill', pts: [[548, 469], [548, 356]], drive: 'fill', temp: 20 },
         { id: 'brewOut', pts: [[740, 188], [740, 210], [712, 210], [712, 222]], drive: 'brew', temp: 'brew', inner: true },
-        { id: 'steamOut', pts: [[320, 186], [320, 166], [150, 166]], drive: 'steam', temp: 122, kind: 'steam' },
+        { id: 'steamOut', pts: [[320, 186], [320, 166], [150, 166]], drive: 'steam', temp: 123, kind: 'steam' },
       ],
       extras: {
         solenoid: { cx: 548, cy: 418 },

@@ -38,6 +38,7 @@
     return {
       roast: recipe.roast.degree, grind: clamp(Math.round(d50 / 5) * 5, lo, hi), dose: e.dose, temp: e.temp,
       pressure: e.pressure, preinfusion: e.preinfusion, target: e.stopYield || LAB_DEFAULTS.target, arch: e.arch,
+      mode: e.stopYield > 0 ? 'yield' : 'time', time: e.time || CM.extraction.DEFAULTS.time,
     };
   }
 
@@ -232,6 +233,7 @@
       if (playing || from === 'shot' || from === 'milk') return;
       Object.assign(params, fromCup());
       syncInputs();
+      syncMode();
       for (const x of presetBox.children) x.setAttribute('aria-pressed', 'false');
     });
 

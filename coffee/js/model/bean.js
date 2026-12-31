@@ -101,9 +101,10 @@
     };
   }
 
-  /** Climate of a farm near the equator at this altitude. */
+  /** Climate of a farm near the equator at this altitude. The sea-level value is
+   *  set so that arabica country (about 1000–2200 m) comes out at 23–16 °C. */
   function climate(altitude) {
-    const temp = 27 - 0.0062 * altitude; // the air cools about 0.6 °C per 100 m
+    const temp = 29.4 - 0.0061 * altitude; // the air cools about 0.6 °C per 100 m
     return {
       temp: Math.round(temp * 10) / 10,
       months: Math.round((6.2 + 0.0019 * altitude) * 10) / 10, // flower to ripe cherry

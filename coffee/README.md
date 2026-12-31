@@ -8,7 +8,7 @@
 
 | 视图 | 讲什么 | 能动手做什么 |
 |---|---|---|
-| 总览 `#home` | 五道关的全景；100 克生豆的去向；四条贯穿的规律：先酸后甜再苦、越小越快、温度是油门、匀比准要紧 | 全链路实验台：同时调五关，看味道、协调度，以及“味道账本”（这个味道是哪一关给的） |
+| 总览 `#home` | 五道关（豆子、烘焙、研磨、水、冲煮）的全景；100 克生豆的去向；四条贯穿的规律：先酸后甜再苦、越小越快、温度是油门、匀比准要紧 | 全链路实验台：同时调五关，看味道、协调度，以及“味道账本”（这个味道是哪一关给的） |
 | 豆子 `#bean` | 咖啡果剖面，水洗 / 蜜处理 / 日晒 / 湿刨的流程；海拔与产地；品种与成分 | 选豆台：产地、品种、海拔、处理法 |
 | 烘焙 `#roast` | 滚筒与热风烘豆机剖面；回温点、转黄、一爆、发展；曲线怎么读；烘焙度对照；养豆与保存 | 烘焙实验台：入豆温、火力、风门、装载量、发展时间，实时曲线 |
 | 研磨 `#grinder` | 锥刀 / 平刀 / 手摇 / 桨叶剖面；粒径分布与均匀度；研磨度对照 | 研磨实验台：间隙、转速、豆量、烘焙度、刀盘磨损、喷水 |
@@ -22,11 +22,11 @@
 
 | 文件 | 做什么 |
 |---|---|
-| `bean.js` | 品种、海拔、处理法 → 酸甜苦醇香的底子、密度、成分、香气倾向 |
+| `bean.js` | 品种、海拔、处理法 → 酸甜苦醇香的底子、密度、成分、香气倾向；海拔 → 赤道附近的年均气温 |
 | `roast.js` | 豆温滞后于炉温，水分蒸发吸热；探针滞后产生回温点；褐变随温度指数加速 → 烘焙度、失重、缺陷；排气与香气随天数衰减 |
 | `grinders.js` `grind.js` `grind-advice.js` | 双峰对数正态粒径分布，邦德破碎功 → 扭矩与温升，静电，残粉，粗细不匀的影响 |
 | `architectures.js` `extraction.js` `flavor.js` `milk.js` | 泵曲线 × 粉饼阻力，一阶溶出，通道风险；蒸汽加热与奶泡 |
-| `water.js` `filter.js` | 硬度助萃取，碱度中和酸；粉按粒径分组各自萃取，过滤式按水位和细粉计算流速，浸泡式趋向平衡 |
+| `water.js` `filter.js` | 硬度助萃取，碱度中和酸；粉按粒径分组各自萃取，过滤式按水位和细粉计算流速，浸泡式趋向平衡；热冲会散热，冷萃一直保持在设定的温度 |
 | `sensory.js` | 把豆子、烘焙、萃取、水、新鲜度合成味道分数、香气词和“协调度” |
 | `chain.js` | 一份配方跑完整条链；味道账本（逐站换回普通设定，看差多少）；质量去向 |
 | `doctor.js` | 对着症状逐个试改法，按改善幅度排序 |
@@ -37,6 +37,8 @@
 
 - 冲煮用水的硬度与碱度区间（SCA：硬度 50–175 ppm、碱度 40–75 ppm；SCA 原页面已下线）：[Pact Coffee 的转述](https://www.pactcoffee.com/blog/best-water-for-coffee-brewing)
 - 一爆约 196°C、二爆约 224°C：[Wikipedia](https://en.wikipedia.org/wiki/Coffee_roasting)；[Coffee Research Institute](https://coffeeresearch.org/coffee/roasting.htm) 给的是约 205°C 和 225–230°C，各家读数不一
+- 意式压力 9 ± 1 bar、水温 88 ± 2°C、时间 25 ± 5 秒，是意大利 INEI 认证标准的数字：[Wikipedia: Espresso](https://en.wikipedia.org/wiki/Espresso)
+- 阿拉比卡适合年均 18–21°C，能忍到约 24°C：[NOAA Climate.gov](https://www.climate.gov/news-features/climate-and/climate-coffee)。页面上的海拔气温按“海平面 29.4°C，每升高 100 米降 0.61°C”估算
 - 苦味主要来自绿原酸内酯和苯基茚满，咖啡因约占 15%：[ScienceDaily, 2007](https://www.sciencedaily.com/releases/2007/08/070821143629.htm)
 - 磨豆前加水（0–30 μl/g）减少静电，深烘带电更多：[Harper et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11402325/)
 - 意式粉的双峰分布与细粉（<100 μm）：[Scientific Reports, 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10920694/)

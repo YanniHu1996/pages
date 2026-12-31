@@ -11,7 +11,7 @@
     { id: 'soft', name: '偏软自来水', hardness: 45, alkalinity: 30, text: '接近理想，酸更亮一点。' },
     { id: 'hard', name: '偏硬自来水', hardness: 260, alkalinity: 190, text: '酸被中和，味道发闷，还容易结水垢。' },
   ]);
-  /* The window of the Specialty Coffee Association's brewing water standard. */
+  /* The window of the Specialty Coffee Association's water standard. */
   const TARGET = Object.freeze({ hardness: [50, 175], alkalinity: [40, 75] });
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));

@@ -100,6 +100,7 @@
     let speed = 2;
     let playing = null;
     let last = null;
+    let cupType = params.type; // the cup's grinder; the one on screen may be another being looked at
     const resultsEl = $('#g-lab-results');
     const badges = $('#g-lab-badges');
     const chart = $('#g-lab-chart');
@@ -242,11 +243,13 @@
 
     // another station changed the beans or the grind
     U.on('cup', ({ from }) => {
+      const { type } = CM.cup.recipe.grind;
+      const swapped = type !== cupType;
+      cupType = type;
       if (playing || from === 'grind') return;
       const next = fromCup();
-      const { type } = next;
       params = { ...params, ...next, type: params.type, rpm: type === params.type ? next.rpm : params.rpm };
-      if (type !== params.type && from.startsWith('home')) U.setGrinder(type);
+      if (type !== params.type && (swapped || from.startsWith('home'))) U.setGrinder(type);
       syncInputs();
       pressPreset(null);
       preview();

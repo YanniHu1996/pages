@@ -19,7 +19,7 @@
     const { ctx, W, H } = surface(canvas);
     const box = { x: 52, y: 26, w: W - 70, h: H - 70 };
     const { X, Y } = frame(ctx, box, X_RANGE, Y_RANGE, {
-      xTicks: [12, 14, 16, 18, 20, 22, 24, 26], yTicks: [0.5, 0.75, 1, 1.25, 1.5], yFmt: (v) => (v * target).toFixed(target > 5 ? 0 : 1),
+      xTicks: [12, 14, 16, 18, 20, 22, 24, 26], yTicks: [0.5, 0.75, 1, 1.25, 1.5], yFmt: (v) => (v * target).toFixed(target > 5 ? 1 : 2),
       xLabel: '萃取率 %（从咖啡里带走多少）', yLabel: '浓度 %（水里有多少咖啡）',
     });
     const at = (p) => [X(clamp(p.ey, ...X_RANGE)), Y(clamp(p.strength, ...Y_RANGE))];

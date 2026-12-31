@@ -3,7 +3,7 @@
 (() => {
   const CM = (globalThis.CM = globalThis.CM || {});
   const { surface, frame, line, dot, label, C } = CM.charts;
-  const { clamp } = CM.util;
+  const { clamp, clock: minutes } = CM.util;
 
   const MONO = '11px "SF Mono", Menlo, monospace';
   const ROR = '#5fb3ff';
@@ -13,7 +13,6 @@
     { id: 'brown', name: '美拉德', color: '214,170,80' },
     { id: 'develop', name: '发展', color: '200,96,48' },
   ]);
-  const minutes = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
 
   /** Phase boundaries as [start, end] seconds in PHASES order. */
   function phaseSpans(sim) {

@@ -26,6 +26,14 @@ describe('bean profile', () => {
     assert.ok(r.caffeine > a.caffeine * 1.6 && r.acid < a.acid / 2);
   });
 
+  test('arabica origins sit in the climate arabica grows in, robusta in a warmer one', () => {
+    for (const o of B.ORIGINS) {
+      const { temp } = B.climate(o.altitude);
+      const [lo, hi] = o.variety === 'robusta' ? [22, 30] : [16, 24];
+      assert.ok(temp >= lo && temp <= hi, `${o.id} ${temp} °C`);
+    }
+  });
+
   test('every origin preset is valid and bad input falls back', () => {
     for (const o of B.ORIGINS) {
       const p = B.normalize(o);

@@ -6,7 +6,8 @@
 
    - Hydraulics: the vibratory pump curve Q = Qmax·(1 − p/pMax) meets the puck
      line Q = C·p; the over-pressure valve (OPV) caps the result. C grows with
-     particle size², falls with dose and with water viscosity μ(T).
+     particle size (to the power 2.6: Darcy's square, plus fines that clog),
+     falls with dose and with water viscosity μ(T).
    - Puck: a dry puck lets water rush in; it must soak up about its own weight
      of water before much drips out; as solubles leave, resistance falls.
    - Extraction: solubles dissolve into the puck water at a rate k·(Emax − E),

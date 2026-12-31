@@ -11,6 +11,9 @@
 
   const { RETAIN } = CM.filter;
 
+  /* The story shows the jar in a fridge, so it brews colder and longer than the default. */
+  const STORY = Object.freeze({ coldbrew: { temp: 5, steep: 18 * 3600 } });
+
   /** Highest free water level reached up to time t. */
   function highWater(sim, t) {
     let high = 0;
@@ -75,7 +78,7 @@
     setVariant(method) {
       this.method = method;
       const conical = CM.grind.simulateGrind({ type: 'conical', gap: CM.grind.gapForD50(CM.filter.METHODS[method].d50, {}) }).psd;
-      this.sim = CM.filter.simulateBrew({ method, psd: conical });
+      this.sim = CM.filter.simulateBrew({ method, psd: conical, ...STORY[method] });
       // the same coffee chopped by a blade: more dust, slower water
       this.dusty = method === 'pourover'
         ? CM.filter.simulateBrew({ method, psd: CM.grind.simulateGrind({ type: 'blade', seconds: 14 }).psd }) : null;

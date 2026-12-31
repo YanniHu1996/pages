@@ -54,7 +54,7 @@
 
   /* ---------- short texts about each station ---------- */
 
-  const time = (s) => (s >= 5400 ? `${(s / 3600).toFixed(0)} 小时` : s >= 100 ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : `${Math.round(s)} 秒`);
+  const time = U.duration;
 
   /** { title, detail } for a station of the current cup. */
   function summary(station, o = out) {

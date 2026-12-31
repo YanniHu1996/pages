@@ -238,6 +238,19 @@
     };
   }
 
+  /** Seconds as m:ss. Rounded first, so that 119.7 s is 2:00 and not 1:60. */
+  function clock(seconds) {
+    const s = Math.round(seconds);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+
+  /** Seconds the way someone would say them: 28 秒, 3:06 or 14 小时. */
+  function duration(seconds) {
+    if (seconds >= 5400) return `${Math.round(seconds / 360) / 10} 小时`;
+    const s = Math.round(seconds);
+    return s >= 100 ? clock(s) : `${s} 秒`;
+  }
+
   const fmt = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '–');
 
   /** Size a canvas to its CSS box at device pixel ratio; returns the 2D context. */
@@ -270,6 +283,6 @@
   CM.util = {
     SVG_NS, $, $$, clamp, lerp, smooth, easeInOut, svg, html, esc,
     hexToRgb, mixRgb, rgba, tempRgb, pipe, pointAt, animate, on, emit,
-    state, setVariant, setArch, setGrinder, safe, rng, fmt, fitCanvas, bindRange,
+    state, setVariant, setArch, setGrinder, safe, rng, fmt, clock, duration, fitCanvas, bindRange,
   };
 })();

@@ -39,6 +39,7 @@
   const FLAVOURS = Object.freeze([hexToRgb('#ffd166'), hexToRgb('#f4a261'), hexToRgb('#8a5a44')]);
   const MAX_MOTES = 170;
   const LIFT = 128; // how far the cold-brew core is pulled out
+  const FRIDGE_MAX = 10; // °C, a cold brew above this stands on the table
 
   /** Colour and opacity of coffee at a strength in % solids. */
   function brewColor(conc) {
@@ -135,8 +136,13 @@
 
     updateFront(dt) {
       const s = this.state;
-      const { kettle, weight, timer, lid } = this.handles;
+      const { kettle, weight, timer, lid, fridge, table } = this.handles;
       if (lid) lid.setAttribute('transform', `translate(0 ${(-LIFT * s.press).toFixed(1)})`);
+      if (fridge) {
+        const chilled = this.sim.params.temp <= FRIDGE_MAX;
+        fridge.setAttribute('display', chilled ? 'inline' : 'none');
+        table.setAttribute('display', chilled ? 'none' : 'inline');
+      }
       if (!kettle) return;
       this.kettle += (s.pour - this.kettle) * (1 - Math.exp(-dt * 7));
       const { x } = this.pourPoint();

@@ -3,13 +3,12 @@
 (() => {
   const CM = (globalThis.CM = globalThis.CM || {});
   const { surface, frame, line, dot, label, C } = CM.charts;
-  const { clamp, mixRgb, rgba } = CM.util;
+  const { clamp, clock, mixRgb, rgba } = CM.util;
 
   const MONO = '11px "SF Mono", Menlo, monospace';
   const BLUE = '#5fb3ff';
   const BROWN = '#c98b5a';
   const RED = '#ff7a5c';
-  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
   /** Two stacked plots over one time axis: strength around the grounds, and extraction. */
   function contrastChart(canvas, pour, steep) {

@@ -143,7 +143,7 @@
       ['压力', ({ text }) => text.press],
       ['用时', ({ out }) => `约 ${CM.cup.time(out.brew.time)}`],
       ['粉多粗', ({ out }) => `中位 ${Math.round(out.grind.result.d50 / 10) * 10} μm`],
-      ['粉和成品', ({ out }) => `${out.brew.dose} g → ${Math.round(out.brew.beverage / 5) * 5} g`],
+      ['粉和成品', ({ id, out }) => `${out.brew.dose} g → ${id === 'espresso' ? Math.round(out.brew.beverage) : Math.round(out.brew.beverage / 5) * 5} g`],
       ['浓度', ({ out }) => `${out.brew.tds.toFixed(1)}%`],
       ['厚度', ({ out }) => level(out.brew.body)],
       ['清晰度', ({ out }) => level(out.brew.clarity)],

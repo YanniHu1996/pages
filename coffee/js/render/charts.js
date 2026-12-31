@@ -171,7 +171,7 @@
       ctx.lineTo(X(pumpQ) - 4, Y(op.pressure) + 18);
       ctx.fill();
       ctx.restore();
-      label(ctx, '多余流量经过压阀回水箱', (X(op.flow) + X(pumpQ)) / 2, Y(op.pressure) + 30, C.gold, 'center', MONO);
+      label(ctx, '多余流量经过压阀回水箱', X(op.flow) + 10, Y(op.pressure) + 30, C.gold, 'left', MONO);
     }
     dot(ctx, X(op.flow), Y(op.pressure), 7, '#fff3e2', 18);
     dot(ctx, X(op.flow), Y(op.pressure), 4, C.accent);
